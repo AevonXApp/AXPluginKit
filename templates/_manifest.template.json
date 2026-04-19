@@ -1,0 +1,8 @@
+{
+  "name": "Your Plugin Name",
+  "description": "A one-line description of what your plugin does.",
+  "author": "Your Name or GitHub Handle",
+  "version": "1.0.0",
+  "icon": "puzzlepiece.fill",
+  "website": "https://github.com/your-username/your-plugin"
+}

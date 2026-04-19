@@ -1,0 +1,23 @@
+{
+  "id": "hello-button-website-action",
+  "name": "Quick Backup",
+  "description": "One-click website backup from any website card.",
+  "hook": "remote_fleets.websites.card.actions",
+  "component": "button",
+  "icon": "externaldrive.badge.plus",
+  "style": "primary",
+  "label": "Backup Now",
+  "version": "1.0.0",
+  "enabled": true,
+  "confirmation_message": "Create a full backup of {{website.name}}?",
+  "command": {
+    "type": "core_cmd",
+    "action": "website.backup",
+    "payload": {
+      "website_id": "{{website.id}}",
+      "website_name": "{{website.name}}"
+    },
+    "on_success": "Backup started for {{website.name}}",
+    "on_error": "Backup failed. Please try again."
+  }
+}

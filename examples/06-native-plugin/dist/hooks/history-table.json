@@ -1,0 +1,38 @@
+{
+  "id": "server-pulse-sidebar-history",
+  "name": "Metric History",
+  "description": "30-day metric history — CPU, memory, disk per sample.",
+  "hook": "remote_fleets.sidebar.tabs",
+  "component": "data_table",
+  "icon": "chart.xyaxis.line",
+  "version": "1.0.0",
+  "enabled": true,
+  "data_source": {
+    "action": "server-pulse.metrics.history",
+    "format": "json",
+    "refresh_interval": 300,
+    "rows_path": "data.samples",
+    "payload": { "days": "7", "limit": "2000" }
+  },
+  "columns": [
+    { "key": "collected_at", "label": "Time",    "type": "datetime", "width": 160, "sortable": true },
+    { "key": "cpu_pct",      "label": "CPU",     "type": "percent",  "width": 110, "sortable": true },
+    { "key": "mem_pct",      "label": "Memory",  "type": "percent",  "width": 110, "sortable": true },
+    { "key": "disk_pct",     "label": "Disk",    "type": "percent",  "width": 110, "sortable": true },
+    { "key": "load_1m",      "label": "Load",    "type": "number",   "width": 90,  "sortable": true }
+  ],
+  "filters": [
+    {
+      "key": "cpu_pct",
+      "label": "CPU above",
+      "type": "number",
+      "operator": "gt"
+    },
+    {
+      "key": "mem_pct",
+      "label": "Memory above",
+      "type": "number",
+      "operator": "gt"
+    }
+  ]
+}

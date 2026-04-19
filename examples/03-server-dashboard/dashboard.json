@@ -1,0 +1,49 @@
+{
+  "id": "server-dashboard-page",
+  "name": "Server Health",
+  "description": "Full dashboard: system metrics, running processes, and disk usage in one view.",
+  "hook": "remote_fleets.sidebar.tabs",
+  "component": "page",
+  "icon": "server.rack",
+  "version": "1.0.0",
+  "enabled": true,
+  "layout": {
+    "type": "dashboard",
+    "title": "Server Health",
+    "columns": 2,
+    "cards": [
+      {
+        "title": "System Metrics",
+        "icon": "cpu",
+        "command": {
+          "type": "core_cmd",
+          "action": "monitoring.metrics"
+        }
+      },
+      {
+        "title": "Disk Usage",
+        "icon": "internaldrive",
+        "command": {
+          "type": "core_cmd",
+          "action": "monitoring.disk.usage"
+        }
+      },
+      {
+        "title": "Network Stats",
+        "icon": "network",
+        "command": {
+          "type": "core_cmd",
+          "action": "monitoring.network.stats"
+        }
+      },
+      {
+        "title": "Active Processes",
+        "icon": "gearshape.2",
+        "command": {
+          "type": "core_cmd",
+          "action": "monitoring.processes"
+        }
+      }
+    ]
+  }
+}

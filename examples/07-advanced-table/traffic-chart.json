@@ -1,0 +1,28 @@
+{
+  "id": "advanced-table-traffic-chart",
+  "name": "Traffic Chart",
+  "description": "Area chart of hourly request counts from Nginx access logs over 24 hours.",
+  "hook": "remote_fleets.overview.charts",
+  "component": "chart",
+  "icon": "chart.line.uptrend.xyaxis",
+  "version": "1.0.0",
+  "enabled": true,
+  "chart_type": "area",
+  "chart_config": {
+    "x_key": "hour",
+    "y_key": "requests",
+    "x_label": "Hour",
+    "y_label": "Requests",
+    "color": "#3B82F6",
+    "fill_opacity": 0.2,
+    "show_grid": true,
+    "smooth": true
+  },
+  "data_source": {
+    "action": "monitoring.nginx.access_stats",
+    "format": "json",
+    "refresh_interval": 300,
+    "rows_path": "data.hourly",
+    "payload": { "hours": "24", "group_by": "hour" }
+  }
+}

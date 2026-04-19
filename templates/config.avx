@@ -1,0 +1,116 @@
+{
+  "project": "YourPluginName",
+  "description": "One-line description shown in the plugin configuration screen.",
+  "version": "1.0.0",
+  "config_info": {
+    "color": "#3B82F6",
+    "accent_color": "#60A5FA",
+    "website_url": "https://github.com/your-username/your-plugin",
+    "docs_url": "https://github.com/your-username/your-plugin#readme",
+    "github_url": "https://github.com/your-username/your-plugin",
+    "copyright": "© Your Name"
+  },
+  "config_schema": [
+    {
+      "section": "General",
+      "description": "Core plugin settings.",
+      "fields": [
+        {
+          "key": "enabled",
+          "label": "Enable Plugin",
+          "type": "boolean",
+          "value": true,
+          "description": "Turn the plugin on or off without uninstalling it."
+        },
+        {
+          "key": "log_level",
+          "label": "Log Level",
+          "type": "select",
+          "value": "info",
+          "options": ["debug", "info", "warn", "error"],
+          "description": "Verbosity of plugin logs in /var/log/your-plugin/."
+        },
+        {
+          "key": "api_key",
+          "label": "API Key",
+          "type": "password",
+          "value": "",
+          "description": "Secret key for your plugin's API. Stored encrypted on disk."
+        },
+        {
+          "key": "endpoint",
+          "label": "Endpoint URL",
+          "type": "string",
+          "value": "https://api.example.com",
+          "description": "Base URL for upstream API calls."
+        },
+        {
+          "key": "timeout_seconds",
+          "label": "Request Timeout (seconds)",
+          "type": "number",
+          "value": 30,
+          "description": "Maximum time to wait for a response before aborting."
+        },
+        {
+          "key": "description_field",
+          "label": "Multi-line Notes",
+          "type": "text",
+          "value": "",
+          "description": "Free-form notes. Use type:text for multi-line input."
+        }
+      ]
+    },
+    {
+      "section": "Advanced",
+      "description": "Fine-tuning options for power users.",
+      "fields": [
+        {
+          "key": "retry_count",
+          "label": "Retry Count",
+          "type": "number",
+          "value": 3,
+          "description": "How many times to retry a failed request before giving up."
+        },
+        {
+          "key": "debug_mode",
+          "label": "Debug Mode",
+          "type": "boolean",
+          "value": false,
+          "description": "Enable verbose logging and disable rate limiting (not for production)."
+        }
+      ]
+    },
+    {
+      "section": "Actions",
+      "description": "One-click maintenance operations.",
+      "fields": [
+        {
+          "key": "test_connection",
+          "label": "Test Connection",
+          "type": "action",
+          "value": "your-plugin test",
+          "action_style": "primary",
+          "description": "Verify that the plugin can reach the configured endpoint."
+        },
+        {
+          "key": "clear_cache",
+          "label": "Clear Cache",
+          "type": "action",
+          "value": "your-plugin clear-cache",
+          "action_style": "warning",
+          "confirm_message": "Clear all cached data? The next request will be slower.",
+          "description": "Force the plugin to discard its local cache."
+        },
+        {
+          "key": "reset_config",
+          "label": "Reset to Defaults",
+          "type": "action",
+          "value": "your-plugin reset",
+          "action_style": "danger",
+          "confirm_message": "Reset all settings to their default values?",
+          "description": "Restore the factory default configuration."
+        }
+      ]
+    }
+  ]
+}

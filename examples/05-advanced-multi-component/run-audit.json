@@ -1,0 +1,26 @@
+{
+  "id": "security-auditor-run-scan",
+  "name": "Run Security Audit",
+  "description": "Trigger a full security audit on this server — appears only on active servers.",
+  "hook": "remote_fleets.servers.card.actions",
+  "component": "button",
+  "icon": "magnifyingglass.circle.fill",
+  "style": "warning",
+  "label": "Audit",
+  "version": "1.0.0",
+  "enabled": true,
+  "conditions": [
+    { "field": "server.status", "operator": "eq", "value": "connected" }
+  ],
+  "confirmation_message": "Run a full security audit on {{server.name}}? This may take a few minutes.",
+  "command": {
+    "type": "async_cmd",
+    "action": "security.audit",
+    "payload": {
+      "server_id": "{{server.id}}"
+    },
+    "timeout": 300,
+    "on_success": "Security audit completed for {{server.name}}",
+    "on_error": "Audit failed. Check server connectivity."
+  }
+}

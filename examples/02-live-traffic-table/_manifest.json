@@ -1,0 +1,8 @@
+{
+  "name": "Live Traffic",
+  "description": "Real-time Nginx access log viewer as a sortable table in the sidebar.",
+  "author": "Your Name",
+  "version": "1.0.0",
+  "icon": "chart.line.uptrend.xyaxis",
+  "website": "https://github.com/your-username/live-traffic"
+}

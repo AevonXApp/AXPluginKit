@@ -1,0 +1,55 @@
+{
+  "id": "server-pulse-top-processes",
+  "name": "Top Processes",
+  "description": "Top CPU and memory consumers with per-row kill and inspect actions.",
+  "hook": "remote_fleets.sidebar.tabs",
+  "component": "data_table",
+  "icon": "gearshape.2",
+  "version": "1.0.0",
+  "enabled": true,
+  "data_source": {
+    "action": "server-pulse.processes.top",
+    "format": "json",
+    "refresh_interval": 15,
+    "rows_path": "data.processes",
+    "payload": { "limit": "50" }
+  },
+  "columns": [
+    { "key": "pid",     "label": "PID",     "type": "number", "width": 80  },
+    { "key": "name",    "label": "Process", "type": "text",   "width": 200, "sortable": true },
+    { "key": "cpu_pct", "label": "CPU %",   "type": "percent","width": 110, "sortable": true },
+    { "key": "mem_pct", "label": "MEM %",   "type": "percent","width": 110, "sortable": true },
+    { "key": "user",    "label": "User",    "type": "badge",  "width": 120 },
+    { "key": "status",  "label": "State",   "type": "status", "width": 90  }
+  ],
+  "row_actions": [
+    {
+      "id": "kill-process",
+      "label": "Kill",
+      "icon": "xmark.circle.fill",
+      "style": "danger",
+      "confirmation_message": "Kill process {{name}} (PID {{pid}})?",
+      "command": {
+        "type": "core_cmd",
+        "action": "system.kill_process",
+        "payload": { "pid": "{{pid}}" },
+        "on_success": "Process {{name}} terminated",
+        "on_error": "Could not kill process {{name}}"
+      }
+    }
+  ],
+  "batch_actions": [
+    {
+      "id": "kill-selected",
+      "label": "Kill Selected",
+      "icon": "trash",
+      "style": "danger",
+      "confirmation_message": "Kill {{count}} selected processes?",
+      "command": {
+        "type": "async_cmd",
+        "action": "system.kill_processes",
+        "payload": { "pids": "{{selected.pid}}" }
+      }
+    }
+  ]
+}

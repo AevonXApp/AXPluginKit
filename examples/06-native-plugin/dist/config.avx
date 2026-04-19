@@ -1,0 +1,126 @@
+{
+  "project": "ServerPulse",
+  "description": "Lightweight server health reporter — tracks CPU, memory, and disk at a glance.",
+  "version": "1.0.0",
+  "config_info": {
+    "color": "#3B82F6",
+    "accent_color": "#60A5FA",
+    "website_url": "https://github.com/your-username/server-pulse",
+    "docs_url": "https://github.com/your-username/server-pulse#readme",
+    "github_url": "https://github.com/your-username/server-pulse",
+    "copyright": "© ServerPulse Contributors"
+  },
+  "config_schema": [
+    {
+      "section": "Collection",
+      "description": "How often and what data to collect.",
+      "fields": [
+        {
+          "key": "collect_interval",
+          "label": "Collect Interval (seconds)",
+          "type": "number",
+          "value": 60,
+          "description": "How often to sample system metrics. Minimum: 10 seconds."
+        },
+        {
+          "key": "enable_disk",
+          "label": "Track Disk Usage",
+          "type": "boolean",
+          "value": true,
+          "description": "Include per-mount disk usage in every sample."
+        },
+        {
+          "key": "enable_network",
+          "label": "Track Network I/O",
+          "type": "boolean",
+          "value": true,
+          "description": "Include per-interface bandwidth in every sample."
+        },
+        {
+          "key": "history_days",
+          "label": "Keep History (days)",
+          "type": "number",
+          "value": 30,
+          "description": "Number of days to retain metric history on disk."
+        }
+      ]
+    },
+    {
+      "section": "Alerts",
+      "description": "Thresholds that trigger notifications.",
+      "fields": [
+        {
+          "key": "alert_cpu_threshold",
+          "label": "CPU Alert Threshold (%)",
+          "type": "number",
+          "value": 90,
+          "description": "Send an alert when CPU usage exceeds this percentage for 3 consecutive samples."
+        },
+        {
+          "key": "alert_memory_threshold",
+          "label": "Memory Alert Threshold (%)",
+          "type": "number",
+          "value": 85,
+          "description": "Send an alert when memory usage exceeds this percentage."
+        },
+        {
+          "key": "alert_disk_threshold",
+          "label": "Disk Alert Threshold (%)",
+          "type": "number",
+          "value": 80,
+          "description": "Send an alert when any mount point exceeds this usage percentage."
+        },
+        {
+          "key": "webhook_url",
+          "label": "Alert Webhook URL",
+          "type": "string",
+          "value": "",
+          "description": "POST alert JSON to this URL. Leave empty to disable webhook alerts."
+        }
+      ]
+    },
+    {
+      "section": "API",
+      "description": "Local stats endpoint used by AevonX hooks.",
+      "fields": [
+        {
+          "key": "stats_port",
+          "label": "Stats API Port",
+          "type": "number",
+          "value": 9450,
+          "description": "Local-only HTTP port for the stats API. Only accessible from 127.0.0.1."
+        },
+        {
+          "key": "stats_token",
+          "label": "Stats API Token",
+          "type": "password",
+          "value": "",
+          "description": "Bearer token required to access the stats API. Auto-generated on first install."
+        }
+      ]
+    },
+    {
+      "section": "Actions",
+      "description": "Maintenance operations.",
+      "fields": [
+        {
+          "key": "purge_history",
+          "label": "Purge Metric History",
+          "type": "action",
+          "value": "server-pulse purge-history",
+          "action_style": "danger",
+          "confirm_message": "Delete all stored metric history? This cannot be undone.",
+          "description": "Remove all collected metrics from disk and start fresh."
+        },
+        {
+          "key": "run_now",
+          "label": "Collect Now",
+          "type": "action",
+          "value": "server-pulse collect",
+          "action_style": "primary",
+          "description": "Trigger an immediate metric collection outside the normal interval."
+        }
+      ]
+    }
+  ]
+}

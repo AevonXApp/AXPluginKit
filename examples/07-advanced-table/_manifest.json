@@ -1,0 +1,8 @@
+{
+  "name": "Advanced Table Patterns",
+  "description": "Showcases row actions, batch actions, column filters, chart components, and streaming logs.",
+  "author": "Your Name",
+  "version": "1.0.0",
+  "icon": "tablecells.badge.ellipsis",
+  "website": "https://github.com/your-username/advanced-table-patterns"
+}

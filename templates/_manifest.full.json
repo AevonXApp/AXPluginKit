@@ -1,0 +1,50 @@
+{
+  "name": "Your Plugin Name",
+  "slug": "your-plugin",
+  "description": "One-line description shown in the Plugins tab.",
+  "version": "1.0.0",
+  "icon": "puzzlepiece.fill",
+
+  "_comment_binary": "Path + subcommand to call when executing actions. Use 'exec' as the subcommand for AevonX to pass the action name as the first argument.",
+  "binary": "/usr/local/bin/your-plugin exec",
+  "arg_style": "positional",
+
+  "service_name": "your-plugin",
+  "config_dir": "/etc/aevonx/plugins/your-plugin",
+  "hooks_dir": "/etc/aevonx/hooks/your-plugin",
+
+  "_comment_allowed_actions": "Whitelist every action your hooks call. Format: slug.domain.operation. Actions not listed here are rejected before execution.",
+  "allowed_actions": [
+    "your-plugin.data.list",
+    "your-plugin.data.detail",
+    "your-plugin.action.run",
+    "your-plugin.action.delete"
+  ],
+
+  "_comment_health_check": "AevonX shows plugin status in the UI based on this check.",
+  "health_check": {
+    "type": "systemd",
+    "_comment_type": "Options: systemd | command",
+    "service_name": "your-plugin",
+    "interval": 30,
+    "success_pattern": "active",
+    "_comment_command_alternative": "If type is 'command': set 'command' to the shell command to run and 'success_pattern' to a regex that must match stdout."
+  },
+
+  "_comment_lifecycle": "AevonX uses this to create directories and the systemd unit before running setup.sh.",
+  "lifecycle": {
+    "directories": [
+      "/var/lib/your-plugin:0755",
+      "/var/log/your-plugin:0755",
+      "/etc/aevonx/plugins/your-plugin:0750"
+    ],
+    "systemd": {
+      "description": "Your Plugin — brief service description",
+      "exec_args": "daemon --config /etc/aevonx/plugins/your-plugin/config.avx",
+      "user": "nobody",
+      "restart_sec": 5,
+      "_comment_capabilities": "Linux capabilities your binary needs. Leave empty for most plugins.",
+      "capabilities": []
+    }
+  }
+}

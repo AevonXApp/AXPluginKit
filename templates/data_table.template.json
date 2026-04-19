@@ -1,0 +1,47 @@
+{
+  "id": "your-namespace-table-name",
+  "name": "Table Title",
+  "description": "What data this table shows.",
+  "hook": "remote_fleets.sidebar.tabs",
+  "component": "data_table",
+  "icon": "tablecells",
+  "version": "1.0.0",
+  "enabled": true,
+
+  "data_source": {
+    "action": "monitoring.metrics",
+    "_comment_action": "See README → Allowed Actions for data-fetching actions",
+    "format": "json",
+    "_comment_format": "Options: json | csv | tsv | lines | key_value | nginx | apache | raw",
+    "refresh_interval": 60,
+    "rows_path": "data.rows",
+    "_comment_rows_path": "JSON path to the array inside the response (omit for flat arrays)",
+    "payload": {
+      "limit": "500"
+    }
+  },
+
+  "columns": [
+    {
+      "key": "name",
+      "label": "Name",
+      "type": "text",
+      "width": 200,
+      "sortable": true,
+      "_comment_type": "Options: text | number | bytes | percent | status | badge | url | ip | boolean | datetime"
+    },
+    {
+      "key": "value",
+      "label": "Value",
+      "type": "number",
+      "width": 120,
+      "sortable": true
+    },
+    {
+      "key": "status",
+      "label": "Status",
+      "type": "status",
+      "width": 100
+    }
+  ]
+}

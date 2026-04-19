@@ -1,0 +1,8 @@
+{
+  "name": "Hello Button",
+  "description": "Your first AevonX plugin — a single action button on every website card.",
+  "author": "Your Name",
+  "version": "1.0.0",
+  "icon": "hand.wave.fill",
+  "website": "https://github.com/your-username/hello-button"
+}

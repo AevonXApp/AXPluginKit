@@ -1,0 +1,82 @@
+{
+  "id": "advanced-table-db-sizes",
+  "name": "Database Sizes",
+  "description": "All databases with size, row counts, and a per-row optimize action.",
+  "hook": "remote_fleets.databases.list.toolbar",
+  "component": "data_table",
+  "icon": "cylinder.split.1x2",
+  "version": "1.0.0",
+  "enabled": true,
+  "data_source": {
+    "action": "database.size",
+    "format": "json",
+    "refresh_interval": 120,
+    "rows_path": "data.databases"
+  },
+  "columns": [
+    { "key": "name",       "label": "Database",  "type": "text",   "width": 200, "sortable": true },
+    { "key": "engine",     "label": "Engine",    "type": "badge",  "width": 100, "sortable": true },
+    { "key": "size_bytes", "label": "Size",      "type": "bytes",  "width": 120, "sortable": true },
+    { "key": "tables",     "label": "Tables",    "type": "number", "width": 90,  "sortable": true },
+    { "key": "rows",       "label": "Rows",      "type": "number", "width": 110, "sortable": true },
+    { "key": "updated_at", "label": "Updated",   "type": "datetime","width": 160 }
+  ],
+  "filters": [
+    {
+      "key": "engine",
+      "label": "Engine",
+      "type": "select",
+      "options": ["mysql", "postgresql", "sqlite"]
+    },
+    {
+      "key": "size_bytes",
+      "label": "Larger than (MB)",
+      "type": "number",
+      "operator": "gt",
+      "transform": "mb_to_bytes"
+    }
+  ],
+  "row_actions": [
+    {
+      "id": "optimize-db",
+      "label": "Optimize",
+      "icon": "sparkles",
+      "style": "primary",
+      "confirmation_message": "Optimize {{name}}? This may lock tables briefly.",
+      "command": {
+        "type": "async_cmd",
+        "action": "database.optimize",
+        "payload": { "database": "{{name}}", "engine": "{{engine}}" },
+        "on_success": "{{name}} optimized successfully",
+        "on_error": "Optimization failed for {{name}}"
+      }
+    },
+    {
+      "id": "backup-db",
+      "label": "Backup",
+      "icon": "externaldrive.badge.plus",
+      "style": "secondary",
+      "command": {
+        "type": "async_cmd",
+        "action": "database.backup",
+        "payload": { "database": "{{name}}", "engine": "{{engine}}" },
+        "on_success": "Backup of {{name}} completed",
+        "on_error": "Backup failed for {{name}}"
+      }
+    }
+  ],
+  "batch_actions": [
+    {
+      "id": "backup-all-selected",
+      "label": "Backup Selected",
+      "icon": "externaldrive",
+      "style": "primary",
+      "confirmation_message": "Back up {{count}} selected databases?",
+      "command": {
+        "type": "async_cmd",
+        "action": "database.backup_batch",
+        "payload": { "databases": "{{selected.name}}" }
+      }
+    }
+  ]
+}

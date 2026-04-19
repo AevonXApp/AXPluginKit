@@ -1,0 +1,44 @@
+{
+  "name": "ServerPulse",
+  "slug": "server-pulse",
+  "description": "Lightweight server health reporter — CPU, memory, disk, and network in one place.",
+  "version": "1.0.0",
+  "icon": "waveform.path.ecg",
+  "binary": "/usr/local/bin/server-pulse exec",
+  "arg_style": "positional",
+  "service_name": "server-pulse",
+  "config_dir": "/etc/aevonx/plugins/server-pulse",
+  "hooks_dir": "/etc/aevonx/hooks/server-pulse",
+
+  "allowed_actions": [
+    "server-pulse.metrics.current",
+    "server-pulse.metrics.history",
+    "server-pulse.disk.usage",
+    "server-pulse.network.stats",
+    "server-pulse.processes.top",
+    "server-pulse.collect",
+    "server-pulse.purge-history"
+  ],
+
+  "health_check": {
+    "type": "systemd",
+    "service_name": "server-pulse",
+    "interval": 30,
+    "success_pattern": "active"
+  },
+
+  "lifecycle": {
+    "directories": [
+      "/var/lib/server-pulse:0755",
+      "/var/log/server-pulse:0755",
+      "/etc/aevonx/plugins/server-pulse:0750"
+    ],
+    "systemd": {
+      "description": "ServerPulse — AevonX server health reporter",
+      "exec_args": "daemon --config /etc/aevonx/plugins/server-pulse/config.avx",
+      "user": "nobody",
+      "restart_sec": 5,
+      "capabilities": []
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "advanced-table-live-logs",
+  "name": "Live Error Log",
+  "description": "Streaming Nginx error log — new lines appear in real time as they are written.",
+  "hook": "remote_fleets.websites.details.tabs",
+  "component": "data_table",
+  "icon": "text.alignleft",
+  "version": "1.0.0",
+  "enabled": true,
+  "data_source": {
+    "action": "website.logs",
+    "format": "lines",
+    "payload": {
+      "website_id": "{{website.id}}",
+      "log_type": "error",
+      "lines": "500"
+    }
+  },
+  "columns": [
+    { "key": "value", "label": "Log Line", "type": "text", "width": 800 }
+  ],
+  "command": {
+    "type": "streaming_cmd",
+    "action": "website.logs",
+    "payload": {
+      "website_id": "{{website.id}}",
+      "log_type": "error",
+      "follow": "true"
+    }
+  }
+}

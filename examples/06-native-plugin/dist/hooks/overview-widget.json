@@ -1,0 +1,14 @@
+{
+  "id": "server-pulse-overview-widget",
+  "name": "ServerPulse",
+  "description": "Live CPU, memory, and disk snapshot in the server overview.",
+  "hook": "remote_fleets.overview.widgets",
+  "component": "stats_card",
+  "icon": "waveform.path.ecg",
+  "version": "1.0.0",
+  "enabled": true,
+  "command": {
+    "type": "core_cmd",
+    "action": "server-pulse.metrics.current"
+  }
+}

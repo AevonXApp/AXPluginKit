@@ -1,0 +1,31 @@
+{
+  "id": "your-namespace-chart",
+  "name": "Chart Title",
+  "description": "What this chart visualizes.",
+  "hook": "remote_fleets.overview.charts",
+  "component": "chart",
+  "icon": "chart.line.uptrend.xyaxis",
+  "version": "1.0.0",
+  "enabled": true,
+
+  "_comment_chart_type": "Options: line | bar | area | pie | donut",
+  "chart_type": "area",
+
+  "chart_config": {
+    "x_key": "timestamp",
+    "y_key": "value",
+    "x_label": "Time",
+    "y_label": "Value",
+    "color": "#3B82F6",
+    "fill_opacity": 0.2,
+    "show_grid": true,
+    "smooth": true
+  },
+
+  "data_source": {
+    "action": "your-plugin.data.list",
+    "format": "json",
+    "refresh_interval": 300,
+    "rows_path": "data.points"
+  }
+}

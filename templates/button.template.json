@@ -1,0 +1,29 @@
+{
+  "id": "your-namespace-action-name",
+  "name": "Button Label",
+  "description": "What this button does.",
+  "hook": "remote_fleets.websites.card.actions",
+  "component": "button",
+  "icon": "star.fill",
+  "style": "primary",
+  "label": "Click Me",
+  "version": "1.0.0",
+  "enabled": true,
+
+  "_comment_style": "Options: primary | secondary | danger | warning | success | ghost",
+  "_comment_hook": "See README → Hook Points for all available locations",
+
+  "confirmation_message": "Are you sure you want to run this on {{website.name}}?",
+
+  "command": {
+    "type": "core_cmd",
+    "action": "website.backup",
+    "_comment_type": "Options: core_cmd | async_cmd | streaming_cmd",
+    "_comment_action": "See README → Allowed Actions for the full whitelist",
+    "payload": {
+      "website_id": "{{website.id}}"
+    },
+    "on_success": "Done! Action completed on {{website.name}}",
+    "on_error": "Something went wrong. Please try again."
+  }
+}

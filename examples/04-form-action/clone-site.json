@@ -1,0 +1,26 @@
+{
+  "id": "site-cloner-form-action",
+  "name": "Clone Site",
+  "description": "Clone this website to a new domain. Prompts for destination before proceeding.",
+  "hook": "remote_fleets.websites.card.actions",
+  "component": "form",
+  "icon": "doc.on.doc.fill",
+  "style": "secondary",
+  "label": "Clone",
+  "version": "1.0.0",
+  "enabled": true,
+  "conditions": [
+    { "field": "website.status", "operator": "eq", "value": "active" }
+  ],
+  "command": {
+    "type": "async_cmd",
+    "action": "website.clone",
+    "payload": {
+      "website_id": "{{website.id}}",
+      "source_domain": "{{website.domain}}",
+      "destination_domain": "{{destination_domain}}"
+    },
+    "on_success": "{{website.name}} cloned successfully",
+    "on_error": "Clone failed. Check that the destination domain is available."
+  }
+}

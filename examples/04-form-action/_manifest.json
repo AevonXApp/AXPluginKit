@@ -1,0 +1,8 @@
+{
+  "name": "Site Cloner",
+  "description": "Clone any website to a new domain with a simple form — no terminal required.",
+  "author": "Your Name",
+  "version": "1.0.0",
+  "icon": "doc.on.doc.fill",
+  "website": "https://github.com/your-username/site-cloner"
+}

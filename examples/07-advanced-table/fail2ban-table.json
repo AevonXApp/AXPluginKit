@@ -1,0 +1,94 @@
+{
+  "id": "advanced-table-fail2ban",
+  "name": "Blocked IPs",
+  "description": "Fail2Ban blocked IPs with per-row unban and multi-select batch unban.",
+  "hook": "remote_fleets.sidebar.tabs",
+  "component": "data_table",
+  "icon": "lock.slash.fill",
+  "version": "1.0.0",
+  "enabled": true,
+  "data_source": {
+    "action": "security.fail2ban.status",
+    "format": "json",
+    "refresh_interval": 30,
+    "rows_path": "data.banned"
+  },
+  "columns": [
+    { "key": "ip",         "label": "IP Address",  "type": "ip",       "width": 150, "sortable": true },
+    { "key": "jail",       "label": "Jail",        "type": "badge",    "width": 130, "sortable": true },
+    { "key": "attempts",   "label": "Attempts",    "type": "number",   "width": 110, "sortable": true },
+    { "key": "banned_at",  "label": "Banned At",   "type": "datetime", "width": 160, "sortable": true },
+    { "key": "expires_at", "label": "Expires",     "type": "datetime", "width": 160, "sortable": true }
+  ],
+  "filters": [
+    {
+      "key": "jail",
+      "label": "Jail",
+      "type": "select",
+      "options": ["sshd", "nginx-http-auth", "nginx-limit-req", "postfix"]
+    },
+    {
+      "key": "attempts",
+      "label": "Min Attempts",
+      "type": "number",
+      "operator": "gt"
+    }
+  ],
+  "row_actions": [
+    {
+      "id": "unban-ip",
+      "label": "Unban",
+      "icon": "lock.open.fill",
+      "style": "success",
+      "confirmation_message": "Unban {{ip}} from jail {{jail}}?",
+      "command": {
+        "type": "core_cmd",
+        "action": "security.fail2ban.unban",
+        "payload": { "ip": "{{ip}}", "jail": "{{jail}}" },
+        "on_success": "{{ip}} unbanned from {{jail}}",
+        "on_error": "Failed to unban {{ip}}"
+      }
+    },
+    {
+      "id": "permanent-block",
+      "label": "Permanent Block",
+      "icon": "hand.raised.slash.fill",
+      "style": "danger",
+      "confirmation_message": "Permanently block {{ip}} in the firewall?",
+      "command": {
+        "type": "core_cmd",
+        "action": "firewall.block_ip",
+        "payload": { "ip": "{{ip}}", "permanent": "true" },
+        "on_success": "{{ip}} permanently blocked",
+        "on_error": "Failed to block {{ip}}"
+      }
+    }
+  ],
+  "batch_actions": [
+    {
+      "id": "unban-selected",
+      "label": "Unban Selected",
+      "icon": "lock.open",
+      "style": "success",
+      "confirmation_message": "Unban {{count}} selected IPs?",
+      "command": {
+        "type": "async_cmd",
+        "action": "security.fail2ban.unban_batch",
+        "payload": { "ips": "{{selected.ip}}" },
+        "on_success": "{{count}} IPs unbanned",
+        "on_error": "Batch unban failed"
+      }
+    },
+    {
+      "id": "export-blocked",
+      "label": "Export List",
+      "icon": "arrow.down.doc",
+      "style": "secondary",
+      "command": {
+        "type": "core_cmd",
+        "action": "security.fail2ban.export",
+        "payload": { "ips": "{{selected.ip}}", "format": "csv" }
+      }
+    }
+  ]
+}

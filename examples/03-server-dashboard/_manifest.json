@@ -1,0 +1,8 @@
+{
+  "name": "Server Dashboard",
+  "description": "A full sidebar page showing server health, processes, and disk usage at a glance.",
+  "author": "Your Name",
+  "version": "1.0.0",
+  "icon": "server.rack",
+  "website": "https://github.com/your-username/server-dashboard"
+}

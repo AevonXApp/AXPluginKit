@@ -1,0 +1,97 @@
+{
+  "id": "your-namespace-table-advanced",
+  "name": "Table with Actions & Filters",
+  "description": "Data table with row actions, batch actions, and column filters.",
+  "hook": "remote_fleets.sidebar.tabs",
+  "component": "data_table",
+  "icon": "tablecells.badge.ellipsis",
+  "version": "1.0.0",
+  "enabled": true,
+
+  "data_source": {
+    "action": "your-plugin.data.list",
+    "format": "json",
+    "refresh_interval": 60,
+    "rows_path": "data.items",
+    "payload": { "limit": "500" }
+  },
+
+  "columns": [
+    { "key": "name",       "label": "Name",    "type": "text",     "width": 200, "sortable": true },
+    { "key": "status",     "label": "Status",  "type": "status",   "width": 100, "sortable": true },
+    { "key": "size_bytes", "label": "Size",    "type": "bytes",    "width": 120, "sortable": true },
+    { "key": "created_at", "label": "Created", "type": "datetime", "width": 160, "sortable": true }
+  ],
+
+  "_comment_filters": "Column filters shown above the table. Operators: eq, neq, contains, gt, lt, exists.",
+  "filters": [
+    {
+      "key": "status",
+      "label": "Status",
+      "type": "select",
+      "options": ["active", "inactive", "error"]
+    },
+    {
+      "key": "size_bytes",
+      "label": "Larger than (MB)",
+      "type": "number",
+      "operator": "gt",
+      "transform": "mb_to_bytes"
+    },
+    {
+      "key": "name",
+      "label": "Name contains",
+      "type": "text",
+      "operator": "contains"
+    }
+  ],
+
+  "_comment_row_actions": "Actions rendered in a menu on each row. Variables reference the row's column keys.",
+  "row_actions": [
+    {
+      "id": "row-action-primary",
+      "label": "Run",
+      "icon": "play.fill",
+      "style": "primary",
+      "command": {
+        "type": "core_cmd",
+        "action": "your-plugin.action.run",
+        "payload": { "id": "{{id}}" },
+        "on_success": "{{name}} completed",
+        "on_error": "Action failed for {{name}}"
+      }
+    },
+    {
+      "id": "row-action-delete",
+      "label": "Delete",
+      "icon": "trash",
+      "style": "danger",
+      "confirmation_message": "Delete {{name}}? This cannot be undone.",
+      "command": {
+        "type": "async_cmd",
+        "action": "your-plugin.action.delete",
+        "payload": { "id": "{{id}}" },
+        "on_success": "{{name}} deleted",
+        "on_error": "Delete failed for {{name}}"
+      }
+    }
+  ],
+
+  "_comment_batch_actions": "Actions shown when 2+ rows are selected. {{count}} = number selected, {{selected.field}} = array of field values.",
+  "batch_actions": [
+    {
+      "id": "batch-delete",
+      "label": "Delete Selected",
+      "icon": "trash",
+      "style": "danger",
+      "confirmation_message": "Delete {{count}} selected items?",
+      "command": {
+        "type": "async_cmd",
+        "action": "your-plugin.action.delete_batch",
+        "payload": { "ids": "{{selected.id}}" },
+        "on_success": "{{count}} items deleted",
+        "on_error": "Batch delete failed"
+      }
+    }
+  ]
+}

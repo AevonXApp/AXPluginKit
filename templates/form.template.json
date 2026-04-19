@@ -1,0 +1,26 @@
+{
+  "id": "your-namespace-form-name",
+  "name": "Form Title",
+  "description": "What this form does.",
+  "hook": "remote_fleets.websites.card.actions",
+  "component": "form",
+  "icon": "pencil.and.list.clipboard",
+  "style": "secondary",
+  "label": "Open Form",
+  "version": "1.0.0",
+  "enabled": true,
+
+  "_comment_forms": "Fields are auto-generated from payload keys that contain {{double_braces}}. The key name becomes the field label.",
+
+  "command": {
+    "type": "async_cmd",
+    "action": "website.clone",
+    "payload": {
+      "website_id": "{{website.id}}",
+      "destination_domain": "{{destination_domain}}",
+      "another_field": "{{another_field}}"
+    },
+    "on_success": "Completed successfully",
+    "on_error": "Something went wrong."
+  }
+}

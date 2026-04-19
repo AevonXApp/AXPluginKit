@@ -1,0 +1,24 @@
+{
+  "id": "site-cloner-ssl-renew",
+  "name": "Renew SSL",
+  "description": "Force SSL certificate renewal for this website.",
+  "hook": "remote_fleets.websites.card.actions",
+  "component": "button",
+  "icon": "lock.shield.fill",
+  "style": "success",
+  "label": "Renew SSL",
+  "version": "1.0.0",
+  "enabled": true,
+  "confirmation_message": "Renew the SSL certificate for {{website.domain}}?",
+  "command": {
+    "type": "async_cmd",
+    "action": "website.ssl.renew",
+    "payload": {
+      "website_id": "{{website.id}}",
+      "domain": "{{website.domain}}"
+    },
+    "timeout": 120,
+    "on_success": "SSL certificate renewed for {{website.domain}}",
+    "on_error": "SSL renewal failed. Verify DNS is pointing to this server."
+  }
+}

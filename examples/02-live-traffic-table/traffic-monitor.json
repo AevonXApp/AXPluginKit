@@ -1,0 +1,24 @@
+{
+  "id": "live-traffic-sidebar-table",
+  "name": "Live Traffic",
+  "description": "Real-time Nginx access log — IP addresses, pages, status codes, and bandwidth.",
+  "hook": "remote_fleets.sidebar.tabs",
+  "component": "data_table",
+  "icon": "chart.line.uptrend.xyaxis",
+  "version": "1.0.0",
+  "enabled": true,
+  "data_source": {
+    "action": "monitoring.nginx.access_stats",
+    "format": "csv",
+    "refresh_interval": 30,
+    "payload": { "limit": "1000" }
+  },
+  "columns": [
+    { "key": "ip",       "label": "Visitor IP",   "type": "ip",       "width": 140, "sortable": true },
+    { "key": "path",     "label": "Page",          "type": "url",      "width": 280, "sortable": true },
+    { "key": "method",   "label": "Method",        "type": "badge",    "width": 80  },
+    { "key": "status",   "label": "Status",        "type": "status",   "width": 90,  "sortable": true },
+    { "key": "bytes",    "label": "Bandwidth",     "type": "bytes",    "width": 120, "sortable": true },
+    { "key": "date",     "label": "Time",          "type": "datetime", "width": 160, "sortable": true }
+  ]
+}

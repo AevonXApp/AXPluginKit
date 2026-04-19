@@ -1,0 +1,23 @@
+{
+  "id": "security-auditor-failed-logins",
+  "name": "Failed Logins",
+  "description": "Table of recent failed SSH login attempts with IP, count, and timestamp.",
+  "hook": "remote_fleets.sidebar.tabs",
+  "component": "data_table",
+  "icon": "person.fill.xmark",
+  "version": "1.0.0",
+  "enabled": true,
+  "data_source": {
+    "action": "security.failed_logins",
+    "format": "json",
+    "refresh_interval": 60,
+    "rows_path": "data.attempts"
+  },
+  "columns": [
+    { "key": "ip",        "label": "Source IP",  "type": "ip",       "width": 140, "sortable": true },
+    { "key": "attempts",  "label": "Attempts",   "type": "number",   "width": 100, "sortable": true },
+    { "key": "user",      "label": "Username",   "type": "text",     "width": 140 },
+    { "key": "last_seen", "label": "Last Seen",  "type": "datetime", "width": 160, "sortable": true },
+    { "key": "blocked",   "label": "Blocked",    "type": "boolean",  "width": 90  }
+  ]
+}

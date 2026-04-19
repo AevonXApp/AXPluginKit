@@ -1,0 +1,22 @@
+{
+  "id": "server-dashboard-services",
+  "name": "Running Services",
+  "description": "Table of all systemd services and their status.",
+  "hook": "remote_fleets.sidebar.tabs",
+  "component": "data_table",
+  "icon": "list.bullet.rectangle",
+  "version": "1.0.0",
+  "enabled": true,
+  "data_source": {
+    "action": "system.services",
+    "format": "json",
+    "refresh_interval": 60,
+    "rows_path": "data.services"
+  },
+  "columns": [
+    { "key": "name",        "label": "Service",    "type": "text",    "width": 200, "sortable": true },
+    { "key": "status",      "label": "Status",     "type": "status",  "width": 100, "sortable": true },
+    { "key": "description", "label": "Description","type": "text",    "width": 300 },
+    { "key": "uptime",      "label": "Uptime",     "type": "text",    "width": 120, "sortable": true }
+  ]
+}

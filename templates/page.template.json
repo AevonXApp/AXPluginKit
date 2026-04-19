@@ -1,0 +1,35 @@
+{
+  "id": "your-namespace-page-name",
+  "name": "Page Title",
+  "description": "What this page shows.",
+  "hook": "remote_fleets.sidebar.tabs",
+  "component": "page",
+  "icon": "rectangle.grid.2x2",
+  "version": "1.0.0",
+  "enabled": true,
+
+  "layout": {
+    "type": "dashboard",
+    "_comment_type": "Options: dashboard | overview | cards_details | table | grid | split",
+    "title": "My Dashboard",
+    "columns": 2,
+    "cards": [
+      {
+        "title": "Card One",
+        "icon": "cpu",
+        "command": {
+          "type": "core_cmd",
+          "action": "monitoring.metrics"
+        }
+      },
+      {
+        "title": "Card Two",
+        "icon": "internaldrive",
+        "command": {
+          "type": "core_cmd",
+          "action": "monitoring.disk.usage"
+        }
+      }
+    ]
+  }
+}

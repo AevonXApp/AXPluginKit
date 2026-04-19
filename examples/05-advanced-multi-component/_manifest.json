@@ -1,0 +1,16 @@
+{
+  "name": "Security Auditor",
+  "description": "Multi-component plugin: sidebar dashboard + card actions + conditional rendering for security monitoring.",
+  "author": "Your Name",
+  "version": "1.0.0",
+  "icon": "shield.lefthalf.filled",
+  "website": "https://github.com/your-username/security-auditor",
+  "allowed_actions": [
+    "firewall.status",
+    "security.fail2ban.status",
+    "security.audit",
+    "security.scan",
+    "security.open_ports",
+    "security.failed_logins"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "security-auditor-open-ports",
+  "name": "Open Ports",
+  "description": "Scan and display all open ports on this server.",
+  "hook": "remote_fleets.overview.widgets",
+  "component": "data_table",
+  "icon": "network.badge.shield.half.filled",
+  "version": "1.0.0",
+  "enabled": true,
+  "data_source": {
+    "action": "security.open_ports",
+    "format": "json",
+    "refresh_interval": 300,
+    "rows_path": "data.ports"
+  },
+  "columns": [
+    { "key": "port",     "label": "Port",     "type": "number", "width": 80,  "sortable": true },
+    { "key": "protocol", "label": "Protocol", "type": "badge",  "width": 90  },
+    { "key": "service",  "label": "Service",  "type": "text",   "width": 160 },
+    { "key": "status",   "label": "State",    "type": "status", "width": 100, "sortable": true },
+    { "key": "pid",      "label": "PID",      "type": "text",   "width": 80  }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "security-auditor-sidebar-overview",
+  "name": "Security Overview",
+  "description": "Sidebar page showing firewall status, open ports, and failed login attempts.",
+  "hook": "remote_fleets.sidebar.tabs",
+  "component": "page",
+  "icon": "shield.lefthalf.filled",
+  "version": "1.0.0",
+  "enabled": true,
+  "layout": {
+    "type": "dashboard",
+    "title": "Security Overview",
+    "columns": 2,
+    "cards": [
+      {
+        "title": "Firewall Status",
+        "icon": "firewall",
+        "command": { "type": "core_cmd", "action": "firewall.status" }
+      },
+      {
+        "title": "Fail2Ban",
+        "icon": "lock.slash",
+        "command": { "type": "core_cmd", "action": "security.fail2ban.status" }
+      }
+    ]
+  }
+}
